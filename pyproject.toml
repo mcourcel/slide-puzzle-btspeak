@@ -1,0 +1,46 @@
+[build-system]
+requires = [
+    "setuptools",
+    "wheel",
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "slide-puzzle"
+version = "0.1.0"
+description = "A sliding tile puzzle in 3 by 3, 4 by 4 or 5 by 5. Dots 1 and 4 move up and down, dots 3 and 6 move left and right, space slides the tile you are on into the blank."
+authors = [
+    { name = "Martin Courcelles" },
+]
+dependencies = [
+    "numpy>=1.26.4",
+    "pygame>=2.1.2",
+    "Brlapi",
+]
+classifiers = [
+    "Private :: Category :: Games",
+    "Topic :: Games/Entertainment",
+]
+
+[tool.setuptools]
+packages = [
+    "slide-puzzle",
+]
+include-package-data = true
+
+[tool.setuptools.package-dir]
+slide-puzzle = "."
+
+[tool.setuptools.package-data]
+"*" = [
+    "*",
+    "**/*",
+]
+
+[tool.setuptools.exclude-package-data]
+"*" = [
+    "**/__pycache__/*",
+    "__pycache__/*",
+    "*.egg-info/*",
+    "**/*.egg-info/*",
+]
